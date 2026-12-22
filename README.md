@@ -2,7 +2,7 @@
 
 Turn a freelance brief into a saved INR invoice with Claude, review it in a browser and share a read-only client link. The dashboard shows paid and unpaid totals. No AI SDK, model requests or AI API keys are used. Claude runs separately in the customer's account.
 
-[Open InvoiceFlow](https://invoiceflow-dhakshinesh.prosperouscourt1024.chatgpt.site/)
+[Open InvoiceFlow](https://invoiceflow-dhakshinesh.dhakshinesh18.chatgpt.site/)
 
 ## Demo
 
