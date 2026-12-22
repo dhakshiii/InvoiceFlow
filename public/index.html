@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InvoiceFlow · Invoices</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#086453"/><path d="M9 10h20l-5 5H9zm0 8h14l-5 5H9zm0 8h8l-5 5H9z" fill="#daffbf"/></svg>InvoiceFlow</div>
+  <button id="connect" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4M8 2l8 20M2 8l20 8M2 16l20-8M8 22l8-20" stroke="#cf5c36" stroke-width="2.3"/></svg>Connect Claude</button>
+</div></header>
+<main class="wrap">
+<p id="error" role="alert" hidden></p>
+<div id="dashboard" hidden>
+  <div class="bar heading"><div><h1>Invoices</h1><p id="sub">Manage your workspace and track payments.</p></div>
+  <button class="primary" id="new"><span aria-hidden="true">＋</span> New invoice</button></div>
+  <section class="stats" aria-label="Workspace totals">
+    <article class="balance"><svg viewBox="0 0 200 145" aria-hidden="true" id="waves"></svg><div>Outstanding</div><strong id="balance">—</strong><small id="unpaid">Unpaid invoices</small></article>
+    <article><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Paid</div><strong id="paid">—</strong><small id="paidCount">Paid invoices</small></article>
+    <article><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 5h5"/></svg>Total invoiced</div><strong id="total">—</strong><small id="count">All invoices</small></article>
+  </section>
+  <section class="ledger" aria-label="Invoice list">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Payment status">
+        <button data-filter="All" aria-pressed="true">All</button>
+        <button data-filter="Unpaid" aria-pressed="false">Unpaid</button>
+        <button data-filter="Paid" aria-pressed="false">Paid</button>
+      </div>
+      <div class="tools">
+        <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search invoices" aria-label="Search invoices"></label>
+        <button id="refresh" aria-label="Refresh invoices" title="Refresh invoices"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button>
+      </div>
+    </div>
+    <div class="row labels"><span>Client &amp; service</span><span>Due date</span><span>Status</span><span>Amount</span><span>Actions</span></div>
+    <div id="rows"></div>
+    <div class="empty" id="empty" hidden>
+      <svg class="paper" viewBox="0 0 164 116" aria-hidden="true">
+        <ellipse cx="82" cy="103" rx="59" ry="6" fill="#e5efea"/>
+        <g stroke="#1e6658" stroke-width="1.7" stroke-linejoin="round">
+        <path fill="#c1ebc8" d="m62 13 67 14-17 78-65-16z"/>
+        <path d="m34 26 65-16 18 78-65 15z" fill="#fff"/>
+        <path d="m50 61 41-10m-39 19 33-8M54 80l44-11" stroke="#96bcaf" stroke-width="3"/>
+        <path d="m46 40 12-3m-11 8 12-3m-8-3c6-1 9 7-2 9l11 6M19 55l7 1m-1-14 6 4m100 18 10-5m-10 15 11 2"/>
+        <circle cx="111" cy="83" r="19" fill="#0b6455"/><path d="m102 83 6 6 11-13" fill="none" stroke="#dcffbc" stroke-width="3"/>
+        </g>
+      </svg>
+      <h2>Your first invoice starts here</h2>
+      <p>Ask Claude to create an invoice, or enter the details yourself.</p>
+      <button id="example">Try a sample via MCP</button>
+    </div>
+    <p id="none" hidden>No matches. Try another search or payment status.</p>
+  </section>
+  <footer><span>Demo workspace · Use fictional details only</span><button class="text" id="bookmark">Copy workspace link</button></footer>
+</div>
+<section id="public" hidden></section>
+<div id="toast" role="status" hidden></div>
+</main>
+<dialog id="editor" aria-labelledby="title">
+  <form id="form">
+    <div class="bar"><h2 id="title">New invoice</h2><button type="button" class="close" aria-label="Close">×</button></div>
+    <label>Client<input name="client" required maxlength="150" placeholder="Client name"></label>
+    <label>Service description<textarea name="description" required maxlength="1000" placeholder="What work did you deliver?"></textarea></label>
+    <div class="split"><label>Amount (INR)<input name="amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00"></label><label>Due date<input name="due" type="date" required></label></div>
+    <label>Payment status<select name="status"><option>Unpaid</option><option>Paid</option></select></label>
+    <p id="formmsg" role="alert"></p>
+    <div class="actions"><button type="button" class="cancel">Cancel</button><button class="primary" id="save">Save invoice</button></div>
+  </form>
+</dialog>
+<dialog id="setup" aria-labelledby="setupTitle">
+   <div class="bar"><h2 id="setupTitle">Connect Claude</h2><button class="close" aria-label="Close">×</button></div>
+   <p>In Claude, open Connectors and add a custom web connector named InvoiceFlow.</p>
+   <label>Remote MCP URL<input readonly id="url"></label>
+   <button class="primary" id="copy">Copy MCP URL</button>
+   <p>Choose <b>No sign-in</b>, save and enable InvoiceFlow in a new chat. Approve the tool call when asked.</p>
+   <label>Try this prompt<textarea readonly id="prompt">Use InvoiceFlow to create one unpaid invoice for ABC Technologies for website development, ₹15,000, due 7 January 2027.</textarea></label>
+   <button id="copyPrompt">Copy prompt</button>
+   <p class="notice">Keep the workspace and connector links private. Anyone with a link can access this demo’s data. Client links show one invoice only.</p>
+</dialog>
+</body></html>
