@@ -10,7 +10,7 @@ const date=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric'
 const count=n=>n+(n===1?' invoice':' invoices');
 const statusTag=v=>element('span',v.status,'badge '+v.status.toLowerCase());
 const id=new URLSearchParams(location.search).get('invoice');
-let key, endpoint, rows=[], filter='All', editing, timer, sequence=0;
+let key, endpoint, rows=[], filter='All', editing, timer, sequence=0, refreshing=false;
 function notify(message) {
   clearTimeout(timer);
   $('toast').textContent=message;
@@ -33,11 +33,34 @@ async function api(path,method='GET',body) {
   const headers={};
   if (key && path.startsWith('/api/invoices')) headers['X-Workspace']=key;
   if (body) headers['Content-Type']='application/json';
-  const r=await fetch(path,{method,headers,body:body?JSON.stringify(body):undefined});
-  if (r.status===202) return;
-  const result=await r.json().catch(()=>{throw Error('Unable to reach InvoiceFlow. Reload and try again.');});
-  if (!r.ok) throw Error(result.error?.message||result.error||'Request failed.');
-  return result;
+  // Only retry safe reads. A failed write may have reached the database.
+  const read=method==='GET';
+  const retries=read ? [700,1800] : [];
+  for (let attempt=0; ;attempt++) {
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),read?10000:30000);
+    let response, result;
+    try {
+      response=await fetch(path,{method,headers,cache:'no-store',signal:controller.signal,
+        body:body?JSON.stringify(body):undefined});
+      if (response.status===202) return;
+      result=await response.json();
+    } catch {
+      // Connection lost, response interrupted, or proxy returned a non-JSON page.
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (response?.ok && result!==undefined) return result;
+    const transient=!response || response.status>=500 || response.status===408 ||
+      (response.ok && result===undefined);
+    if (!transient) throw Error(result?.error?.message||result?.error||'Request failed.');
+    if (attempt>=retries.length) {
+      throw Error(read
+        ? 'Could not refresh invoices. Check your connection and try Refresh again.'
+        : 'Could not confirm the save. Refresh and check your invoices before trying again.');
+    }
+    await new Promise(resolve=>setTimeout(resolve,retries[attempt]));
+  }
 }
 function render() {
   const paid=rows.filter(v=>v.status==='Paid');
@@ -80,7 +103,9 @@ function setFilter(next) {
     button.setAttribute('aria-pressed',String(filter===button.dataset.filter));
   render();
 }
-async function load(manual=false) {
+async function load(manual=false,background=false) {
+  if (background && refreshing) return;
+  refreshing=true;
   const current=++sequence;
   try {
     const data=await api('/api/invoices');
@@ -92,7 +117,14 @@ async function load(manual=false) {
       $('balance').dataset.ready='true';
     }
     if (manual) notify('Invoices refreshed');
-  } catch(e) { if (current===sequence) error(e.message); }
+  } catch(e) {
+    if (current===sequence) {
+      const note=$('balance').dataset.ready?' Showing the last saved list.':'';
+      error(e.message+note);
+    }
+  } finally {
+    if (current===sequence) refreshing=false;
+  }
 }
 function edit(invoice) {
   editing=invoice;
@@ -192,9 +224,10 @@ function dashboard() {
   $('copyPrompt').onclick=()=>copy($('prompt').value,$('copyPrompt'));
   $('bookmark').onclick=()=>copy(workspace,$('bookmark'));
   $('example').onclick=sample;
-  const refresh=()=>{if (!document.hidden && !$('editor').open) load();};
+  const refresh=()=>{if (!document.hidden && !$('editor').open) load(false,true);};
   document.addEventListener('visibilitychange',refresh);
   window.addEventListener('focus',refresh);
+  window.addEventListener('online',()=>load());
   window.addEventListener('hashchange',()=>location.reload());
   setInterval(refresh,15000);
   load();
