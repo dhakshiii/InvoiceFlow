@@ -1,8 +1,8 @@
-![Full-stack development portfolio](https://raw.githubusercontent.com/dhakshiii/InvoiceFlow/main/docs/profile.svg)
+![Full-stack development portfolio](profile.svg)
 
-I build web apps with React, Spring Boot and Node.js. Two problems I’ve enjoyed solving are keeping an invoice link current after an edit and showing progress for each file in a batch upload.
+I build web apps with React, Spring Boot and Node.js. These projects cover invoicing, parking reservations and document uploads, with two analytics projects below.
 
-[**Try InvoiceFlow**](https://invoiceflow-dhakshinesh.dhakshinesh18.chatgpt.site/) · [**Explore the React dashboard**](https://github.com/dhakshiii/sws-ai#readme)
+[**Try InvoiceFlow**](https://invoiceflow-dhakshinesh.dhakshinesh18.chatgpt.site/) · [**Explore the parking app**](https://github.com/dhakshiii/parking-slot-booking-system#readme) · [**GitHub profile**](https://github.com/dhakshiii)
 
 ## Featured work
 
@@ -11,6 +11,12 @@ I build web apps with React, Spring Boot and Node.js. Two problems I’ve enjoye
 Create an invoice in a browser or through Claude, edit the amount and send one read-only link. I used a revision number to prevent an older tab from overwriting a newer edit.
 
 [Open the demo](https://invoiceflow-dhakshinesh.dhakshinesh18.chatgpt.site/) · [Read the API](https://github.com/dhakshiii/InvoiceFlow/blob/main/worker.js) · [See the tests](https://github.com/dhakshiii/InvoiceFlow/tree/main/tests)
+
+### [Parking Slot Booking System](https://github.com/dhakshiii/parking-slot-booking-system#readme)  ·  React.js, Java, Spring Boot, MySQL
+
+Select an available bay, check the price, book and cancel. The server checks for overlaps while holding a database lock on the selected space.
+
+[Desktop view](https://github.com/dhakshiii/parking-slot-booking-system/blob/main/docs/desktop.png) · [Mobile view](https://github.com/dhakshiii/parking-slot-booking-system/blob/main/docs/mobile.png) · [View the tests](https://github.com/dhakshiii/parking-slot-booking-system/actions/runs/52507475251)
 
 ### [Document Management Dashboard](https://github.com/dhakshiii/sws-ai#readme)  ·  React, Java, Spring Boot, WebSocket
 
