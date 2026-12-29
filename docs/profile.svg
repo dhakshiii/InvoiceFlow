@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="1200" height="290" role="img" aria-labelledby="title desc">
+<title id="title">Full-stack development portfolio</title>
+<desc id="desc">React interfaces, Java and Node.js APIs, and SQL databases.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" x2="1" y2=".35"><stop stop-color="#0a1c34"/><stop offset="1" stop-color="#132945"/></linearGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#a7cdee" opacity="0.21"/></pattern>
+</defs>
+<rect width="1200" height="290" fill="url(#bg)" rx="22"/>
+<rect width="590" height="290" x="610" fill="url(#dots)" rx="22"/>
+<text x="48" y="63" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="680" fill="#71f1c9" letter-spacing="4">SELECTED PROJECTS</text>
+<text x="45" y="154" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="56" font-weight="740" fill="#fcfdff" letter-spacing="-2.4">Full-stack developer</text>
+<text x="48" y="222" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="500" fill="#c0cfe3" >Web applications  ·  Data analytics</text>
+<g stroke="#6ce6c1" stroke-width="2.5" fill="none"><path d="M820 82h36q19 0 19 20v27q0 17 20 17h23M820 209h36q19 0 19-20v-27q0-16 20-16h23"/><path d="m906 138 9 8-9 8"/></g>
+<rect x="645" y="45" width="175" height="74" rx="16" fill="#10223a" stroke="#476581" stroke-width="1.5"/>
+<rect x="645" y="172" width="175" height="74" rx="16" fill="#10223a" stroke="#476581" stroke-width="1.5"/>
+<rect x="919" y="103" width="232" height="86" rx="17" fill="#103b43" stroke="#50d7bc" stroke-width="1.5"/>
+<text x="732" y="91" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="640" fill="#e0eeff" text-anchor="middle">React UI</text>
+<text x="732" y="218" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="640" fill="#e0eeff" text-anchor="middle">MCP tools</text>
+<text x="1035" y="137" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="680" fill="#77f1d0" text-anchor="middle">Backend</text>
+<text x="1035" y="167" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="520" fill="#ecfffd" text-anchor="middle">Java · Node.js</text>
+</svg>
